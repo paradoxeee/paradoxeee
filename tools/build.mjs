@@ -216,9 +216,13 @@ function button(mode, b) {
 </svg>`
 }
 
+/* Heading and sign-off sit straight on GitHub's page, light or dark, so they
+   take mid tones that read on both instead of the paper palette. */
+const BARE = { blueInk: '#2f8cff', ink2: '#7d8896', line2: 'rgba(125,136,150,.45)', blue: '#2f8cff' }
+
 /* ---------- section heading ---------- */
 function heading(mode, label, count) {
-  const t = THEMES[mode]
+  const t = BARE
   const W = 1000, H = 44
   const l = text(label, 2, 22, { size: 12.5, weight: 560, track: 0.16, fill: t.blueInk })
   const r = shape(count, { size: 12.5, weight: 560, track: 0.16 })
@@ -259,7 +263,7 @@ async function work(mode, w, shot, n) {
 
 /* ---------- sign-off ---------- */
 function signoff(mode) {
-  const t = THEMES[mode]
+  const t = BARE
   const W = 1000, H = 64
   const r = shape('PARADOXE.ONE', { size: 11.5, weight: 560, track: 0.16 })
   const left = text('PARADOXE', 2, 40, { size: 11.5, weight: 560, track: 0.16, fill: t.ink2 })
@@ -279,7 +283,7 @@ for (const f of fs.readdirSync(OUT)) if (f.endsWith('.svg')) fs.rmSync(path.join
 const shots = {}
 for (const w of WORKS) shots[w.slug] = await jpeg(path.join(SITE, 'public/works', `${w.slug}.webp`), 916, 496, 74)
 
-for (const mode of ['light', 'dark']) {
+for (const mode of ['light']) {
   write(`hero-${mode}.svg`, await hero(mode))
   for (const b of BUTTONS) write(`btn-${b.slug}-${mode}.svg`, button(mode, b))
   write(`work-heading-${mode}.svg`, heading(mode, 'SELECTED WORK', `${String(WORKS.length).padStart(2, '0')} SITES`))

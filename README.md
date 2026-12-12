@@ -7,10 +7,7 @@
   in tools/, and commit assets/. Each has a light and a dark version.
 -->
 
-<a href="https://paradoxe.one"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img width="100%" alt="Paradoxe (パラドックス) — Security &amp; software engineering. The work matters. The name does not. I build websites and explore systems — how they work, and why they fail. Bangkok, Thailand." src="assets/hero-light.svg">
-</picture></a>
+<p><a href="https://paradoxe.one"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img width="100%" alt="Paradoxe (パラドックス) — Security &amp; software engineering. The work matters. The name does not. I build websites and explore systems — how they work, and why they fail. Bangkok, Thailand." src="assets/hero-light.svg"></picture></a></p>
 
 <p>
   <a href="https://paradoxe.one"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img height="46" alt="paradoxe.one" src="assets/btn-site-light.svg"></picture></a>

@@ -137,43 +137,33 @@ const BUTTONS = [
 ]
 
 /* ---------- hero card ---------- */
-async function hero(mode, pfp) {
+async function hero(mode) {
   const t = THEMES[mode]
-  const W = 1000, H = 400
+  const W = 1000, H = 350
   const parts = []
 
-  // Sticker: blue frame, card keyline, mascot clipped concentric inside.
-  const fx = 56, fy = 72, fs = 256
-  const sx = fx + 24, sy = fy + 24, ss = fs - 48, key = 6
-  parts.push(`
-    <rect x="${fx}" y="${fy}" width="${fs}" height="${fs}" rx="40" fill="${t.blue}"/>
-    <rect x="${fx}" y="${fy}" width="${fs}" height="${fs}" rx="40" fill="url(#grain)" opacity=".5"/>
-    <rect x="${sx}" y="${sy}" width="${ss}" height="${ss}" rx="24" fill="${t.card}" filter="url(#lift)"/>
-    <clipPath id="pfp"><rect x="${sx + key}" y="${sy + key}" width="${ss - 2 * key}" height="${ss - 2 * key}" rx="${24 - key}"/></clipPath>
-    <image href="${pfp}" x="${sx + key}" y="${sy + key}" width="${ss - 2 * key}" height="${ss - 2 * key}" clip-path="url(#pfp)" preserveAspectRatio="xMidYMid slice"/>`)
-
   // Copy column.
-  const x = 368
-  parts.push(text(PROFILE.role, x, 112, { size: 12.5, weight: 560, track: 0.16, fill: t.blueInk }).svg)
-  const name = text(PROFILE.name, x - 3, 176, { size: 66, weight: 800, track: -0.035, fill: t.ink })
+  const x = 64
+  parts.push(text(PROFILE.role, x, 84, { size: 12.5, weight: 560, track: 0.16, fill: t.blueInk }).svg)
+  const name = text(PROFILE.name, x - 4, 160, { size: 84, weight: 800, track: -0.035, fill: t.ink })
   parts.push(name.svg)
-  parts.push(text(PROFILE.kana, x + name.width + 16, 176, { size: 17, font: kana, track: 0.08, fill: t.ink2 }).svg)
-  parts.push(text(PROFILE.tagline, x, 220, { size: 23, weight: 650, track: -0.012, fill: t.ink }).svg)
-  parts.push(text(PROFILE.about, x, 252, { size: 16, weight: 450, fill: t.ink2 }).svg)
+  parts.push(text(PROFILE.kana, x + name.width + 18, 160, { size: 19, font: kana, track: 0.08, fill: t.ink2 }).svg)
+  parts.push(text(PROFILE.tagline, x, 206, { size: 23, weight: 650, track: -0.012, fill: t.ink }).svg)
+  parts.push(text(PROFILE.about, x, 238, { size: 16, weight: 450, fill: t.ink2 }).svg)
 
   // Focus chips.
   let cx = x
   for (const label of PROFILE.focus) {
     const lw = shape(label, { size: 13.5, weight: 560 }).width
     const w = lw + 26
-    parts.push(`<rect x="${cx}" y="280" width="${w.toFixed(1)}" height="32" rx="10" fill="${t.surface}" stroke="${t.line}"/>`)
-    parts.push(text(label, cx + 13, 301, { size: 13.5, weight: 560, fill: t.ink }).svg)
+    parts.push(`<rect x="${cx}" y="262" width="${w.toFixed(1)}" height="32" rx="10" fill="${t.surface}" stroke="${t.line}"/>`)
+    parts.push(text(label, cx + 13, 283, { size: 13.5, weight: 560, fill: t.ink }).svg)
     cx += w + 8
   }
 
   // Baseline label.
-  parts.push(`<circle cx="${x + 4}" cy="345" r="4" fill="${t.blue}"/>`)
-  parts.push(text(PROFILE.place, x + 18, 349.5, { size: 11.5, weight: 520, track: 0.15, fill: t.ink2 }).svg)
+  parts.push(`<circle cx="${x + 4}" cy="${H - 30}" r="4" fill="${t.blue}"/>`)
+  parts.push(text(PROFILE.place, x + 18, H - 25.5, { size: 11.5, weight: 520, track: 0.15, fill: t.ink2 }).svg)
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Paradoxe (${PROFILE.kana}) — Security & software engineering. ${PROFILE.tagline} ${PROFILE.about} Bangkok, Thailand.`)}">
   <title>Paradoxe — ${esc(PROFILE.tagline)}</title>
@@ -286,12 +276,11 @@ function signoff(mode) {
 fs.mkdirSync(OUT, { recursive: true })
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.svg')) fs.rmSync(path.join(OUT, f))
 
-const pfp = await jpeg(path.join(SITE, 'public/pfp.jpg'), 392, 392, 86, 'centre')
 const shots = {}
 for (const w of WORKS) shots[w.slug] = await jpeg(path.join(SITE, 'public/works', `${w.slug}.webp`), 916, 496, 74)
 
 for (const mode of ['light', 'dark']) {
-  write(`hero-${mode}.svg`, await hero(mode, pfp))
+  write(`hero-${mode}.svg`, await hero(mode))
   for (const b of BUTTONS) write(`btn-${b.slug}-${mode}.svg`, button(mode, b))
   write(`work-heading-${mode}.svg`, heading(mode, 'SELECTED WORK', `${String(WORKS.length).padStart(2, '0')} SITES`))
   for (const [i, w] of WORKS.entries()) write(`work-${w.slug}-${mode}.svg`, await work(mode, w, shots[w.slug], i + 1))

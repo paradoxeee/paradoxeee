@@ -128,6 +128,18 @@ const WORKS = [
   { slug: 'eclosion', name: 'Éclosion', host: 'flowers-site-phi.vercel.app', summary: 'A burst of flowers in your own colours.', meta: 'PERSONAL · 2026' },
 ]
 
+/* Open source, shown above the sites as one wide card. Its picture is the top
+   of the work's preview on paradoxe.one (public/works/<slug>.webp): Tahoe Day
+   and Tahoe Night split across the same desktop. */
+const FEATURE = {
+  slug: 'tahoe',
+  name: 'Tahoe',
+  host: 'github.com/paradoxeee/omarchy-tahoe-theme',
+  summary: 'Liquid-glass light and dark themes for Omarchy, that trade places at sunrise and sunset.',
+  meta: 'OPEN SOURCE · OMARCHY THEME · 2026',
+  tags: ['Day', 'Night', 'Glass icons', 'Auto switch'],
+}
+
 const BUTTONS = [
   { slug: 'site', label: 'paradoxe.one', icon: 'arrow', trail: true, primary: true },
   { slug: 'plugg', label: 'Le Plugg', icon: 'arrow', trail: true },
@@ -261,6 +273,42 @@ async function work(mode, w, shot, n) {
 </svg>`
 }
 
+/* ---------- the featured work: one wide card ---------- */
+function feature(mode, w, shot) {
+  const t = THEMES[mode]
+  const W = 1000, ix = 16, iy = 16, iw = W - 32, ih = 605
+  const H = iy + ih + 132
+  const y0 = iy + ih
+  let x = 26
+  const tags = w.tags.map((tag) => {
+    const l = shape(tag, { size: 12, weight: 560 })
+    const pw = l.width + 24
+    const svg = `<rect x="${x}" y="${y0 + 90}" width="${pw}" height="26" rx="13" fill="${t.surface}" stroke="${t.line}"/>` +
+      text(tag, x + 12, y0 + 107.5, { size: 12, weight: 560, fill: t.ink2 }).svg
+    x += pw + 8
+    return svg
+  }).join('')
+  const h = shape(w.host, { size: 12.5, weight: 560 })
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${w.name} — ${w.summary} ${w.host}`)}">
+  <defs>
+    <clipPath id="c"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="28"/></clipPath>
+    <clipPath id="i"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="${W}" height="${H}" fill="${t.card}"/>
+    <image href="${shot}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" clip-path="url(#i)" preserveAspectRatio="xMidYMin slice"/>
+    <rect x="${ix + 0.5}" y="${iy + 0.5}" width="${iw - 1}" height="${ih - 1}" rx="16" fill="none" stroke="${t.line}"/>
+  </g>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="28" fill="none" stroke="${t.line}" stroke-width="1.5"/>
+  ${text(w.meta, 26, y0 + 30, { size: 11, weight: 560, track: 0.16, fill: t.blueInk }).svg}
+  ${text(w.name, 25, y0 + 66, { size: 32, weight: 800, track: -0.03, fill: t.ink }).svg}
+  ${text(w.summary, 150, y0 + 64, { size: 15, weight: 450, fill: t.ink2 }).svg}
+  ${tags}
+  ${text(w.host, W - 26 - h.width - 20, y0 + 107.5, { size: 12.5, weight: 560, fill: t.ink2 }).svg}
+  <svg x="${W - 26 - 14}" y="${y0 + 107.5 - 12}" width="14" height="14" viewBox="0 0 24 24" style="color:${t.blueInk}">${ICONS.arrow}</svg>
+</svg>`
+}
+
 /* ---------- sign-off ---------- */
 function signoff(mode) {
   const t = BARE
@@ -282,10 +330,13 @@ for (const f of fs.readdirSync(OUT)) if (f.endsWith('.svg')) fs.rmSync(path.join
 
 const shots = {}
 for (const w of WORKS) shots[w.slug] = await jpeg(path.join(SITE, 'public/works', `${w.slug}.webp`), 916, 496, 74)
+const featureShot = await jpeg(path.join(SITE, 'public/works', `${FEATURE.slug}.webp`), 1452, 908, 78)
 
 for (const mode of ['light']) {
   write(`hero-${mode}.svg`, await hero(mode))
   for (const b of BUTTONS) write(`btn-${b.slug}-${mode}.svg`, button(mode, b))
+  write(`oss-heading-${mode}.svg`, heading(mode, 'OPEN SOURCE', 'OMARCHY'))
+  write(`feature-${FEATURE.slug}-${mode}.svg`, feature(mode, FEATURE, featureShot))
   write(`work-heading-${mode}.svg`, heading(mode, 'SELECTED WORK', `${String(WORKS.length).padStart(2, '0')} SITES`))
   for (const [i, w] of WORKS.entries()) write(`work-${w.slug}-${mode}.svg`, await work(mode, w, shots[w.slug], i + 1))
   write(`signoff-${mode}.svg`, signoff(mode))

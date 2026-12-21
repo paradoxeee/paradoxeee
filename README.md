@@ -20,6 +20,12 @@
 
 <br>
 
+<img width="100%" alt="Open source" src="assets/oss-heading-light.svg">
+
+<p><a href="https://github.com/paradoxeee/omarchy-tahoe-theme"><img width="100%" alt="Tahoe — Liquid-glass light and dark themes for Omarchy, that trade places at sunrise and sunset. github.com/paradoxeee/omarchy-tahoe-theme" src="assets/feature-tahoe-light.svg"></a></p>
+
+<br>
+
 <img width="100%" alt="Selected work" src="assets/work-heading-light.svg">
 
 <p>
